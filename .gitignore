@@ -1,0 +1,6 @@
+.github
+.vs
+.vscode
+out
+CMakeLists.txt.user
+CMakeUserPresets.json

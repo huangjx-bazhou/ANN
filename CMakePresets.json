@@ -1,0 +1,206 @@
+{
+  "version": 10,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 31,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "common",
+      "hidden": true,
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "displayName": "${presetName}",
+      "cacheVariables": {
+        "CMAKE_INSTALL_PREFIX": {
+          "type": "PATH",
+          "value": "${sourceDir}/out/install/${presetName}"
+        },
+        "BUILD_TESTING": {
+          "type": "BOOL",
+          "value": "OFF"
+        },
+        "CMAKE_CXX_EXTENSIONS": {
+          "type": "BOOL",
+          "value": "OFF"
+        },
+        "CMAKE_CXX_STANDARD": {
+          "type": "STRING",
+          "value": "17"
+        },
+        "CMAKE_CXX_STANDARD_REQUIRED": {
+          "type": "BOOL",
+          "value": "ON"
+        }
+      }
+    },
+    {
+      "name": "v143",
+      "hidden": true,
+      "generator": "Visual Studio 17 2022",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      }
+    },
+    {
+      "name": "x86",
+      "hidden": true,
+      "toolset": "host=x86",
+      "architecture": "Win32"
+    },
+    {
+      "name": "x64",
+      "hidden": true,
+      "toolset": "host=x64",
+      "architecture": "x64"
+    },
+    {
+      "name": "static",
+      "hidden": true,
+      "cacheVariables": {
+        "BUILD_SHARED_LIBS": {
+          "type": "BOOL",
+          "value": "OFF"
+        }
+      }
+    },
+    {
+      "name": "shared",
+      "hidden": true,
+      "cacheVariables": {
+        "BUILD_SHARED_LIBS": {
+          "type": "BOOL",
+          "value": "ON"
+        }
+      }
+    },
+    {
+      "name": "v143-x86-debug",
+      "inherits": [
+        "v143",
+        "x86",
+        "shared",
+        "common"
+      ]
+    },
+    {
+      "name": "v143-x86-release",
+      "inherits": [
+        "v143",
+        "x86",
+        "shared",
+        "common"
+      ]
+    },
+    {
+      "name": "v143-x64-debug",
+      "inherits": [
+        "v143",
+        "x64",
+        "shared",
+        "common"
+      ]
+    },
+    {
+      "name": "v143-x64-release",
+      "inherits": [
+        "v143",
+        "x64",
+        "shared",
+        "common"
+      ]
+    },
+    {
+      "name": "v143-x86-debug-static",
+      "hidden": true,
+      "inherits": [
+        "v143",
+        "x86",
+        "static",
+        "common"
+      ]
+    },
+    {
+      "name": "v143-x86-release-static",
+      "hidden": true,
+      "inherits": [
+        "v143",
+        "x86",
+        "static",
+        "common"
+      ]
+    },
+    {
+      "name": "v143-x64-debug-static",
+      "hidden": true,
+      "inherits": [
+        "v143",
+        "x64",
+        "static",
+        "common"
+      ]
+    },
+    {
+      "name": "v143-x64-release-static",
+      "hidden": true,
+      "inherits": [
+        "v143",
+        "x64",
+        "static",
+        "common"
+      ]
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "v143-x86-debug",
+      "displayName": "v143-x86-debug",
+      "configurePreset": "v143-x86-debug",
+      "configuration": "Debug"
+    },
+    {
+      "name": "v143-x86-release",
+      "displayName": "v143-x86-release",
+      "configurePreset": "v143-x86-release",
+      "configuration": "Release"
+    },
+    {
+      "name": "v143-x64-debug",
+      "displayName": "v143-x64-debug",
+      "configurePreset": "v143-x64-debug",
+      "configuration": "Debug"
+    },
+    {
+      "name": "v143-x64-release",
+      "displayName": "v143-x64-release",
+      "configurePreset": "v143-x64-release",
+      "configuration": "Release"
+    },
+    {
+      "name": "v143-x86-debug-static",
+      "displayName": "v143-x86-debug-static",
+      "configurePreset": "v143-x86-debug-static",
+      "configuration": "Debug"
+    },
+    {
+      "name": "v143-x86-release-static",
+      "displayName": "v143-x86-release-static",
+      "configurePreset": "v143-x86-release-static",
+      "configuration": "Release"
+    },
+    {
+      "name": "v143-x64-debug-static",
+      "displayName": "v143-x64-debug-static",
+      "configurePreset": "v143-x64-debug-static",
+      "configuration": "Debug"
+    },
+    {
+      "name": "v143-x64-release-static",
+      "displayName": "v143-x64-release-static",
+      "configurePreset": "v143-x64-release-static",
+      "configuration": "Release"
+    }
+  ]
+}
